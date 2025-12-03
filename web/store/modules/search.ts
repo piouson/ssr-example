@@ -1,5 +1,8 @@
-import { proxyWithHistory } from 'valtio-history'
+import { proxy } from 'valtio'
 
-export const state = proxyWithHistory({
-	searchText: ''
+export const state = proxy({
+	searchText: '',
+	get search() {
+		return this.searchText
+	}
 })
