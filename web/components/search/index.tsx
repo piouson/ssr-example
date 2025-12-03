@@ -1,12 +1,15 @@
 import { useStore } from 'ssr-common-utils'
 import { useSnapshot } from 'valtio'
 import styles from './index.module.less'
+import { state } from '@/store/modules/search'
 function Search() {
 	const { searchState } = useStore<{ searchState: { searchText: string, search: string } }>()
 	const snap = useSnapshot(searchState)
-	console.log({ searchText: snap.searchText, getSearch: snap.search })
+	const snapState = useSnapshot(state)
+	console.log({ searchState: searchState.search, searchStateSnap: snap.search, stateSnap: snapState.search, state: state.search })
 	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		searchState.searchText = e.target.value
+		state.searchText = e.target.value
 	}
 	const toSearch = () => {
 		const searchVal = searchState.searchText
