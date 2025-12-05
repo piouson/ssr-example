@@ -1,5 +1,7 @@
-import { proxyWithHistory } from 'valtio-history'
+import { proxyWithHistory } from './proxyWithHistory';
 
-export const state = proxyWithHistory({
-	searchText: ''
+export const { state, undo, redo } = proxyWithHistory({
+	searchText: '',
 })
+
+export type SearchState = typeof state;

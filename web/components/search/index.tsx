@@ -1,27 +1,16 @@
 import { useStore } from "ssr-common-utils";
 import { useSnapshot } from "valtio";
 import styles from "./index.module.less";
-import { state } from "@/store/modules/search";
+import { type SearchState, undo, redo } from "@/store/modules/search";
 
-const json = (obj) => JSON.parse(JSON.stringify(obj));
+const json = (str) => JSON.parse(JSON.stringify(str))
 
 function Search() {
-  const { searchState } = useStore<{ searchState: typeof state }>();
+  const { searchState } = useStore<{ searchState: SearchState }>();
   const snap = useSnapshot(searchState);
-  const proxySnap = useSnapshot(state);
-  console.log({
-    snap: json(snap),
-    searchState: json(searchState),
-    state: json(state),
-    proxySnap: json(proxySnap),
-  });
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    searchState.value.searchText = e.target.value;
-    state.value.searchText = e.target.value;
-  };
-  const toSearch = () => {
-    proxySnap.undo();
-    snap.undo();
+	searchState.value.searchText = e.target.value;
+	searchState.runTest()
   };
   return (
     <div className={styles.searchContainer}>
@@ -29,7 +18,6 @@ function Search() {
         type="text"
         className={styles.input}
         value={snap.value.searchText ?? ""}
-        // value={proxySnap.value.searchText ?? ""}
         onChange={handleChange}
         placeholder="该搜索框内容会在所有页面共享"
       />
@@ -37,7 +25,14 @@ function Search() {
         src="https://img.alicdn.com/tfs/TB15zSoX21TBuNjy0FjXXajyXXa-48-48.png"
         alt=""
         className={styles.searchImg}
-        onClick={toSearch}
+        onClick={searchState.undo}
+      />
+      <img
+        src="https://img.alicdn.com/tfs/TB15zSoX21TBuNjy0FjXXajyXXa-48-48.png"
+        alt=""
+        className={styles.searchImg}
+		style={{ marginLeft: 5 }}
+        onClick={searchState.redo}
       />
     </div>
   );
